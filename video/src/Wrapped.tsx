@@ -1,11 +1,11 @@
 import React from 'react';
 import {AbsoluteFill, Easing, interpolate, Series, spring, useCurrentFrame, useVideoConfig} from 'remotion';
-import {loadFont as loadDisplay} from '@remotion/google-fonts/BricolageGrotesque';
+import {loadFont as loadDisplay} from '@remotion/google-fonts/GoogleSans';
 import {loadFont as loadHand} from '@remotion/google-fonts/Caveat';
 import S from './stats.json';
 import P from './people.json';
 
-const display = loadDisplay('normal', {weights: ['500', '700', '800'], subsets: ['latin']}).fontFamily;
+const display = loadDisplay('normal', {weights: ['400', '500'], subsets: ['latin']}).fontFamily;
 const hand = loadHand('normal', {weights: ['600', '700'], subsets: ['latin']}).fontFamily;
 
 export const FPS = 30;
@@ -123,7 +123,7 @@ const Marquee: React.FC<{text: string; y: number; bg: string; color: string; rot
   const item = `${text}  ✺  `;
   return (
     <div style={{position: 'absolute', left: -200, top: y, width: 1480, background: bg, color, transform: `rotate(${rot}deg)`, overflow: 'hidden', padding: '16px 0', boxShadow: '0 8px 0 rgba(15,20,25,0.25)'}}>
-      <div style={{whiteSpace: 'nowrap', fontSize: 54, fontWeight: 800, letterSpacing: -1, transform: `translateX(${-((f * speed) % 700)}px)`}}>{item.repeat(10)}</div>
+      <div style={{whiteSpace: 'nowrap', fontSize: 54, fontWeight: 500, letterSpacing: -1, transform: `translateX(${-((f * speed) % 700)}px)`}}>{item.repeat(10)}</div>
     </div>
   );
 };
@@ -135,7 +135,7 @@ const Words: React.FC<{words: [string, string][]; y: number; size: number; delay
       {words.map(([w, c], i) => {
         const s = pop(delay + i * gap, 10);
         return (
-          <div key={i} style={{fontSize: size, fontWeight: 800, lineHeight: 0.9, letterSpacing: -size * 0.05, color: c, transform: `translateX(${(1 - s) * -120}px) skewX(${(1 - s) * -12}deg)`, opacity: Math.min(1, s * 1.5)}}>{w}</div>
+          <div key={i} style={{fontSize: size, fontWeight: 500, lineHeight: 0.9, letterSpacing: `-0.035em`, color: c, transform: `translateX(${(1 - s) * -120}px) skewX(${(1 - s) * -12}deg)`, opacity: Math.min(1, s * 1.5)}}>{w}</div>
         );
       })}
     </div>
@@ -153,11 +153,11 @@ const Card: React.FC<{bg: string; children: React.ReactNode}> = ({bg, children})
   );
 };
 
-const Big: React.FC<{children: React.ReactNode; size: number; x?: number; y: number; delay?: number; color?: string; tilt?: number; weight?: number}> = ({children, size, x = 70, y, delay = 4, color, tilt = 0, weight = 800}) => {
+const Big: React.FC<{children: React.ReactNode; size: number; x?: number; y: number; delay?: number; color?: string; tilt?: number; weight?: number}> = ({children, size, x = 70, y, delay = 4, color, tilt = 0, weight = 500}) => {
   const {pop} = useT();
   const s = pop(delay, 11);
   return (
-    <div style={{position: 'absolute', left: x, top: y, fontSize: size, fontWeight: weight, lineHeight: 0.92, letterSpacing: -size * 0.045, color, transform: `translateY(${(1 - s) * 80}px) rotate(${tilt}deg)`, opacity: Math.min(1, s * 1.4), whiteSpace: 'pre'}}>
+    <div style={{position: 'absolute', left: x, top: y, fontSize: size, fontWeight: weight, lineHeight: 0.92, letterSpacing: `-0.035em`, color, transform: `translateY(${(1 - s) * 80}px) rotate(${tilt}deg)`, opacity: Math.min(1, s * 1.4), whiteSpace: 'pre'}}>
       {children}
     </div>
   );
@@ -167,21 +167,21 @@ const Note: React.FC<{children: React.ReactNode; x: number; y: number; size?: nu
   const {pop} = useT();
   const s = pop(delay, 14);
   return (
-    <div style={{position: 'absolute', left: x, top: y, fontFamily: hand, fontWeight: 700, fontSize: size, color, transform: `rotate(${rot}deg) scale(${0.8 + 0.2 * s})`, opacity: s, lineHeight: 1}}>
+    <div style={{position: 'absolute', left: x, top: y, fontFamily: hand, fontWeight: 600, fontSize: size, color, transform: `rotate(${rot}deg) scale(${0.8 + 0.2 * s})`, opacity: s, lineHeight: 1}}>
       {children}
     </div>
   );
 };
 
 const Tag: React.FC<{children: React.ReactNode; color?: string; bg?: string}> = ({children, color = C.ink, bg = 'transparent'}) => (
-  <div style={{position: 'absolute', left: 70, top: 70, fontSize: 34, fontWeight: 700, color, background: bg, padding: bg === 'transparent' ? 0 : '8px 18px', borderRadius: 40, letterSpacing: -0.5}}>{children}</div>
+  <div style={{position: 'absolute', left: 70, top: 70, fontSize: 34, fontWeight: 500, color, background: bg, padding: bg === 'transparent' ? 0 : '8px 18px', borderRadius: 40, letterSpacing: -0.5}}>{children}</div>
 );
 
 const Chip: React.FC<{children: React.ReactNode; x: number; y: number; bg: string; color?: string; delay: number; rot?: number}> = ({children, x, y, bg, color = C.ink, delay, rot = 0}) => {
   const {pop} = useT();
   const s = pop(delay, 9);
   return (
-    <div style={{position: 'absolute', left: x, top: y, background: bg, color, borderRadius: 999, padding: '22px 38px', fontSize: 52, fontWeight: 800, letterSpacing: -1.5, transform: `scale(${s}) rotate(${rot}deg)`, boxShadow: '0 10px 0 rgba(15,20,25,0.18)'}}>
+    <div style={{position: 'absolute', left: x, top: y, background: bg, color, borderRadius: 999, padding: '22px 38px', fontSize: 52, fontWeight: 500, letterSpacing: -1.5, transform: `scale(${s}) rotate(${rot}deg)`, boxShadow: '0 10px 0 rgba(15,20,25,0.18)'}}>
       {children}
     </div>
   );
@@ -213,10 +213,10 @@ const TopPeople = () => {
         const y = 450 + i * 160;
         return (
           <div key={i} style={{position: 'absolute', left: 70, top: y, width: 940, height: 140, transform: `translateX(${(1 - s) * 900}px)`}}>
-            <div style={{position: 'absolute', left: 0, top: -10, fontSize: 140, fontWeight: 800, color: 'transparent', WebkitTextStroke: `4px ${cols[i]}`, lineHeight: 1}}>{i + 1}</div>
-            <div style={{position: 'absolute', left: 130, top: 6, fontSize: 70, fontWeight: 800, color: C.w, letterSpacing: -2}}>{pp.name}</div>
+            <div style={{position: 'absolute', left: 0, top: -10, fontSize: 140, fontWeight: 500, color: 'transparent', WebkitTextStroke: `4px ${cols[i]}`, lineHeight: 1}}>{i + 1}</div>
+            <div style={{position: 'absolute', left: 130, top: 6, fontSize: 70, fontWeight: 500, color: C.w, letterSpacing: -2}}>{pp.name}</div>
             <div style={{position: 'absolute', left: 130, top: 92, height: 22, width: 600 * (pp.total / mx) * s, background: cols[i], borderRadius: 11}} />
-            <div style={{position: 'absolute', right: 0, top: 22, fontSize: 46, fontWeight: 700, color: cols[i]}}>{fmt(pp.total)}</div>
+            <div style={{position: 'absolute', right: 0, top: 22, fontSize: 46, fontWeight: 500, color: cols[i]}}>{fmt(pp.total)}</div>
           </div>
         );
       })}
@@ -237,9 +237,9 @@ const Person1 = () => {
         ))}
       </svg>
       <Tag color={C.w}>my #1 person this year</Tag>
-      <div style={{position: 'absolute', left: 0, right: 0, top: 420, textAlign: 'center', fontSize: size, fontWeight: 800, color: C.w, letterSpacing: -size * 0.05, transform: `scale(${pop(6, 9)}) rotate(-3deg)`, textShadow: `10px 10px 0 ${C.ink}`}}>{p1.name}</div>
+      <div style={{position: 'absolute', left: 0, right: 0, top: 420, textAlign: 'center', fontSize: size, fontWeight: 500, color: C.w, letterSpacing: `-0.035em`, transform: `scale(${pop(6, 9)}) rotate(-3deg)`, textShadow: `10px 10px 0 ${C.ink}`}}>{p1.name}</div>
       <Burst size={300} color={C.y} x={720} y={160} spin={0.7}>
-        <div style={{fontWeight: 800, fontSize: 52, color: C.ink, lineHeight: 0.95}}><Count to={p1.total} start={12} dur={22} /><div style={{fontSize: 28}}>messages</div></div>
+        <div style={{fontWeight: 500, fontSize: 52, color: C.ink, lineHeight: 0.95}}><Count to={p1.total} start={12} dur={22} /><div style={{fontSize: 28}}>messages</div></div>
       </Burst>
       <Note x={80} y={900} color={C.w} delay={22} size={64} rot={-3}>{`${p1.promise} promises to do it later`}</Note>
       <Note x={80} y={1000} color={C.ink} delay={30} size={64} rot={2}>{`${p1.sorry} apologies. they stayed anyway.`}</Note>
@@ -255,7 +255,7 @@ const EveryDay = () => {
     <Card bg={C.b}>
       <Tag color={C.w}>streak check</Tag>
       <Big size={210} y={150} color={C.w}>{S.active_days}/{S.days_so_far}</Big>
-      <Big size={64} y={370} color={C.w} delay={10} weight={700}>{S.active_days >= S.days_so_far ? 'days I texted someone.\nevery. single. day.' : `days I texted someone.\nlongest streak: ${S.streak} days`}</Big>
+      <Big size={64} y={370} color={C.w} delay={10} weight={500}>{S.active_days >= S.days_so_far ? 'days I texted someone.\nevery. single. day.' : `days I texted someone.\nlongest streak: ${S.streak} days`}</Big>
       <svg width={940} height={560} style={{position: 'absolute', left: 70, top: 600}}>
         {Array.from({length: S.active_days}, (_, i) => (
           <rect key={i} x={(i % 25) * 37.6} y={Math.floor(i / 25) * 38} width={30} height={30} rx={8} fill={i < shown ? C.y : 'rgba(255,255,255,0.18)'} />
@@ -270,14 +270,14 @@ const Numbers = () => (
   <Card bg={C.paper}>
     <Tag>the usual numbers</Tag>
     <Big size={200} y={150} delay={3}><Count to={S.words} start={4} dur={28} /></Big>
-    <Big size={58} y={360} delay={8} weight={700}>words typed</Big>
+    <Big size={58} y={360} delay={8} weight={500}>words typed</Big>
     <Note x={520} y={360} delay={20} color={C.p}>≈ {Math.round(S.words / 90000)} whole novels</Note>
     <Squiggle x={70} y={470} w={560} color={C.p} delay={14} />
     <Chip x={70} y={600} bg={C.y} delay={18} rot={-3}>{fmt(S.chats)} chats</Chip>
     <Chip x={460} y={740} bg={C.g} color={C.w} delay={24} rot={4}>{fmt(S.photos)} photos</Chip>
     <Chip x={120} y={900} bg={C.v} color={C.w} delay={30} rot={-2}>{fmt(S.stickers)} stickers</Chip>
     <Burst size={240} color={C.o} x={760} y={1020} spin={-0.8}>
-      <div style={{fontWeight: 800, fontSize: 44, color: C.ink}}>{fmt(S.people)}<div style={{fontSize: 26}}>people</div></div>
+      <div style={{fontWeight: 500, fontSize: 44, color: C.ink}}>{fmt(S.people)}<div style={{fontSize: 26}}>people</div></div>
     </Burst>
   </Card>
 );
@@ -296,7 +296,7 @@ const Emoji = () => {
         {([e2, e3].filter(Boolean) as [string, number][]).map(([e, n], i) => (
           <div key={e} style={{textAlign: 'center', transform: `scale(${pop(20 + i * 6, 9)})`, color: C.w}}>
             <div style={{fontSize: 150}}>{e}</div>
-            <div style={{fontSize: 46, fontWeight: 800}}>{fmt(n)}</div>
+            <div style={{fontSize: 46, fontWeight: 500}}>{fmt(n)}</div>
           </div>
         ))}
       </div>
@@ -331,8 +331,8 @@ const Vibe = () => {
         return (
           <div key={v} style={{position: 'absolute', left: x, top: y, display: 'flex', alignItems: 'center', gap: 16, opacity: s, transform: `translateY(${(1 - s) * 20}px)`}}>
             <div style={{width: 40, height: 40, borderRadius: 12, background: cols[i], border: `3px solid ${C.ink}`}} />
-            <div style={{fontSize: 44, fontWeight: 800, color: C.ink, letterSpacing: -1}}>{v}</div>
-            <div style={{fontSize: 40, fontWeight: 700, color: C.w}}>{Math.round(share * 100) || '<1'}%</div>
+            <div style={{fontSize: 44, fontWeight: 500, color: C.ink, letterSpacing: -1}}>{v}</div>
+            <div style={{fontSize: 40, fontWeight: 500, color: C.w}}>{Math.round(share * 100) || '<1'}%</div>
           </div>
         );
       })}
@@ -348,10 +348,10 @@ const Dry = () => {
     <Card bg={C.ink}>
       <Tag color={C.y}>certified dry texter?</Tag>
       <Big size={300} y={130} color={C.y}><Count to={S.dry_pct * 100} start={4} dur={24} suffix="%" /></Big>
-      <Big size={62} y={460} color={C.w} delay={10} weight={700}>{'of my texts were\nlow effort replies'}</Big>
+      <Big size={62} y={460} color={C.w} delay={10} weight={500}>{'of my texts were\nlow effort replies'}</Big>
       <Big size={40} y={640} color={C.w} delay={12} weight={500}>my most used ones:</Big>
       {top.map(([w, n], i) => (
-        <div key={w} style={{position: 'absolute', left: 70 + (i % 2) * 480, top: 720 + Math.floor(i / 2) * 150, background: i === 0 ? C.g : '#2f3336', color: C.w, fontSize: 56, fontWeight: 800, padding: '16px 34px', borderRadius: 40, transform: `scale(${pop(14 + i * 4, 9)}) rotate(${(i % 2 ? 2 : -2)}deg)`, display: 'flex', gap: 22, alignItems: 'baseline'}}>
+        <div key={w} style={{position: 'absolute', left: 70 + (i % 2) * 480, top: 720 + Math.floor(i / 2) * 150, background: i === 0 ? C.g : '#2f3336', color: C.w, fontSize: 56, fontWeight: 500, padding: '16px 34px', borderRadius: 40, transform: `scale(${pop(14 + i * 4, 9)}) rotate(${(i % 2 ? 2 : -2)}deg)`, display: 'flex', gap: 22, alignItems: 'baseline'}}>
           {w}<span style={{fontSize: 36, opacity: 0.75}}>×{fmt(n)}</span>
         </div>
       ))}
@@ -367,21 +367,20 @@ const Receipts = () => {
   return (
     <Card bg={C.o}>
       <Tag color={C.w}>receipts</Tag>
-      <div style={{position: 'absolute', left: 100, top: 160, width: 880, height: 1050 * unroll, overflow: 'hidden', background: C.paper, boxShadow: '0 20px 0 rgba(15,20,25,0.2)'}}>
+      <div style={{position: 'absolute', left: 100, top: 160, width: 880, height: 930 * unroll, overflow: 'hidden', background: C.paper, boxShadow: '0 20px 0 rgba(15,20,25,0.2)'}}>
         <div style={{padding: '50px 60px', fontFamily: display}}>
-          <div style={{fontSize: 40, fontWeight: 700, letterSpacing: 4, textAlign: 'center'}}>WHATSAPP · {S.year}</div>
+          <div style={{fontSize: 40, fontWeight: 500, letterSpacing: 4, textAlign: 'center'}}>WHATSAPP · {S.year}</div>
           <div style={{borderTop: `5px dashed ${C.ink}`, margin: '30px 0'}} />
-          <div style={{fontSize: 46, fontWeight: 700}}>promises to do it later</div>
-          <div style={{fontSize: 190, fontWeight: 800, letterSpacing: -8, lineHeight: 1}}><Count to={S.promises} start={14} dur={22} /></div>
+          <div style={{fontSize: 46, fontWeight: 500}}>promises to do it later</div>
+          <div style={{fontSize: 190, fontWeight: 500, letterSpacing: -8, lineHeight: 1}}><Count to={S.promises} start={14} dur={22} /></div>
           <div style={{borderTop: `5px dashed ${C.ink}`, margin: '30px 0'}} />
-          <div style={{fontSize: 46, fontWeight: 700}}>apologies</div>
-          <div style={{fontSize: 190, fontWeight: 800, letterSpacing: -8, lineHeight: 1}}><Count to={S.sorry} start={22} dur={20} /></div>
+          <div style={{fontSize: 46, fontWeight: 500}}>apologies</div>
+          <div style={{fontSize: 190, fontWeight: 500, letterSpacing: -8, lineHeight: 1}}><Count to={S.sorry} start={22} dur={20} /></div>
           <div style={{borderTop: `5px dashed ${C.ink}`, margin: '30px 0'}} />
-          <div style={{fontSize: 44, fontWeight: 700, display: 'flex', justifyContent: 'space-between'}}><span>promise : sorry</span><span>{Math.round(S.promises / S.sorry)} : 1</span></div>
+          <div style={{fontSize: 52, fontWeight: 500, letterSpacing: '-0.03em', background: C.y, margin: '0 -20px', padding: '14px 20px', borderRadius: 14}}>{Math.round(S.promises / S.sorry)} promises for every 1 sorry</div>
         </div>
         <svg width={880} height={22} style={{position: 'absolute', bottom: 0}}><polyline points={zig} fill={C.o} /></svg>
       </div>
-      <Note x={330} y={1240} color={C.w} delay={40} size={54}>{`${Math.round(S.promises / S.sorry)} promises for every sorry`}</Note>
     </Card>
   );
 };
@@ -396,7 +395,7 @@ const Peak = () => {
       <Spotlights color={C.p} />
       <Tag color={C.w}>prime time</Tag>
       <Big size={250} y={150} color={C.w}>{hr(S.peak_hour)}</Big>
-      <Big size={58} y={420} color={C.w} delay={10} weight={700}>is when I text the most</Big>
+      <Big size={58} y={420} color={C.w} delay={10} weight={500}>is when I text the most</Big>
       <svg width={940} height={380} style={{position: 'absolute', left: 70, top: 560}}>
         {S.hours.map((v: number, h: number) => {
           const hh = (v / mx) * 340 * g;
@@ -419,9 +418,9 @@ const BusyDay = () => {
       <Big size={250} y={160}>{label}</Big>
       <Big size={120} y={420} delay={8} color={C.p}><Count to={S.busy_day_n} start={8} dur={22} /> texts</Big>
       <Squiggle x={70} y={560} w={620} color={C.ink} delay={16} />
-      <Big size={64} y={720} delay={20} weight={700}>and overall,</Big>
+      <Big size={64} y={720} delay={20} weight={500}>and overall,</Big>
       <Big size={190} y={800} delay={24}><Count to={S.work_pct * 100} start={24} dur={18} suffix="%" /></Big>
-      <Big size={56} y={990} delay={28} weight={700}>of my texts were about work or money</Big>
+      <Big size={56} y={990} delay={28} weight={500}>of my texts were about work or money</Big>
       <Note x={70} y={1100} delay={36} size={64} color={C.ink}>hustle culture 👀</Note>
     </Card>
   );
@@ -448,14 +447,14 @@ const Summary = () => {
         const x = 70 + (i % 2) * 480, y = 400 + Math.floor(i / 2) * 250;
         return (
           <div key={i} style={{position: 'absolute', left: x, top: y, width: 460, height: 225, background: col as string, borderRadius: 34, padding: '26px 30px', transform: `scale(${s}) rotate(${(i % 2 ? 1.5 : -1.5)}deg)`, boxShadow: '0 10px 0 rgba(255,255,255,0.12)'}}>
-            <div style={{fontSize: 32, fontWeight: 700, color: C.ink, opacity: 0.75}}>{label}</div>
-            <div style={{fontSize: (val as string).length > 9 ? 68 : 86, fontWeight: 800, color: C.ink, letterSpacing: -2, marginTop: 18, lineHeight: 1}}>{val}</div>
+            <div style={{fontSize: 32, fontWeight: 500, color: C.ink, opacity: 0.75}}>{label}</div>
+            <div style={{fontSize: (val as string).length > 9 ? 68 : 86, fontWeight: 500, color: C.ink, letterSpacing: -2, marginTop: 18, lineHeight: 1}}>{val}</div>
           </div>
         );
       })}
       <Note x={70} y={1170} color={C.y} delay={36} size={80} rot={-4}>see you in {S.year + 1}</Note>
       <Burst size={220} color={C.p} x={800} y={1100} spin={0.5}>
-        <div style={{fontWeight: 800, fontSize: 36, color: C.w, lineHeight: 1}}>that's<br />a wrap</div>
+        <div style={{fontWeight: 500, fontSize: 36, color: C.w, lineHeight: 1}}>that's<br />a wrap</div>
       </Burst>
     </Card>
   );
