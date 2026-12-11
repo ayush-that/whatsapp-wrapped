@@ -14,8 +14,9 @@ const C = {ink: '#0f1419', paper: '#f7f5ef', y: '#ffd400', p: '#f91880', b: '#1d
 const ease = Easing.bezier(0.2, 0.8, 0.2, 1);
 const fmt = (n: number) => Math.round(n).toLocaleString('en-US');
 
+const Offset = React.createContext(0);
 const useT = () => {
-  const f = useCurrentFrame();
+  const f = useCurrentFrame() + React.useContext(Offset);
   const {fps} = useVideoConfig();
   const pop = (delay: number, damping = 12) => spring({frame: f - delay, fps, config: {damping, mass: 0.7}});
   const lin = (a: number, b: number) => interpolate(f, [a, b], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing: ease});
@@ -145,7 +146,7 @@ const Words: React.FC<{words: [string, string][]; y: number; size: number; delay
 // ---------- layout helpers ----------
 const Card: React.FC<{bg: string; children: React.ReactNode}> = ({bg, children}) => {
   const {f} = useT();
-  const enter = interpolate(f, [0, 9], [1, 0], {extrapolateRight: 'clamp', easing: ease});
+  const enter = React.useContext(Offset) ? 0 : interpolate(f, [0, 9], [1, 0], {extrapolateRight: 'clamp', easing: ease});
   return (
     <AbsoluteFill style={{background: bg, transform: `translateY(${enter * 1350}px)`, overflow: 'hidden', fontFamily: display, color: C.ink}}>
       {children}
@@ -195,7 +196,7 @@ const Cover = () => (
     <Tag bg={C.ink} color={C.y}>{S.year}</Tag>
     <Words y={300} size={200} words={[['my', C.ink], ['whatsapp', C.ink], ['wrapped', C.p]]} delay={3} gap={6} />
     <Marquee text={`${fmt(S.n)} TEXTS · ${S.active_days} DAYS · ${S.year} WRAPPED`} y={1010} bg={C.ink} color={C.y} rot={-5} />
-    <Note x={80} y={900} size={64} delay={22}>no skips. no mercy.</Note>
+    <Note x={80} y={890} size={70} delay={22}>{`said "${(S.dry_top as [string, number][])[0][0]}" ${fmt((S.dry_top as [string, number][])[0][1])} times`}</Note>
   </Card>
 );
 
@@ -314,7 +315,7 @@ const Vibe = () => {
   let acc = 0;
   return (
     <Card bg={C.g}>
-      <Tag color={C.w}>my vibe this year</Tag>
+      <Tag color={C.w}>{`${Math.round(S.chill_pct * 100)}% of the time: just chilling. the rest:`}</Tag>
       <Big size={190} y={130} color={C.w}>{S.top_vibe.toUpperCase()}</Big>
       <svg width={540} height={540} style={{position: 'absolute', left: 270, top: 360, transform: 'rotate(-90deg)'}}>
         {vibes.map(([v, share], i) => {
@@ -336,7 +337,7 @@ const Vibe = () => {
           </div>
         );
       })}
-      <Note x={70} y={1195} color={C.w} delay={34} size={56}>therapy is working (or i'm lying)</Note>
+      <Note x={70} y={1195} color={C.w} delay={34} size={56}>professional clown, part-time stressed</Note>
     </Card>
   );
 };
@@ -460,7 +461,8 @@ const Summary = () => {
   );
 };
 
-const SCENES = [Cover, EveryDay, TopPeople, Person1, Numbers, Emoji, Vibe, Dry, Receipts, Peak, BusyDay, Summary];
+const SettledCover = () => <Offset.Provider value={45}><Cover /></Offset.Provider>;
+const SCENES = [SettledCover, EveryDay, TopPeople, Person1, Emoji, Vibe, Dry, Receipts, Peak, Summary];
 export const TOTAL = SCENES.length * SCENE + 30;
 
 export const Wrapped: React.FC = () => (

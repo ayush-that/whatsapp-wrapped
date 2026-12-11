@@ -27,3 +27,12 @@ for pk, name, tot in con.execute("""select c.Z_PK, c.ZPARTNERNAME, count(*) from
     people.append({"name": first, "total": tot, "sorry": sum(x["sorry"] > 0.9 for x in d), "promise": sum(x["promise"] > 0.8 for x in d)})
 json.dump(people, open("video/src/people.json", "w"), ensure_ascii=False, indent=1)
 print("wrote video/src/people.json")
+
+# vibe: only answers Drex was confident about (>= 0.6). "chill" works as the neutral bucket, so report it apart.
+conf = [r for r in R.rows if r.get("vibe_p", 0) >= 0.6]
+S["chill_pct"] = round(sum(r["vibe"] == "chill" for r in conf) / max(1, len(conf)), 4)
+moods = collections.Counter(r["vibe"] for r in conf if r["vibe"] != "chill")
+S["vibes"] = [[v, round(n / max(1, sum(moods.values())), 4)] for v, n in moods.most_common(6)]
+S["top_vibe"] = S["vibes"][0][0] if S["vibes"] else "chill"
+json.dump(S, open("video/src/stats.json", "w"), ensure_ascii=False, indent=1)
+print("vibes:", S["vibes"], "chill:", S["chill_pct"])

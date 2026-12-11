@@ -1,19 +1,15 @@
 # Agent instructions: make the user's WhatsApp Wrapped
 
-Goal: produce `whatsapp-wrapped.mp4` for the person you are working for, on their Mac.
+Goal: a 27-second Spotify Wrapped-style video of the user's year on WhatsApp, made on their Mac.
 
-1. Check prerequisites: macOS, WhatsApp desktop app installed and signed in (the database is at
-   `~/Library/Group Containers/group.net.whatsapp.WhatsApp.shared/ChatStorage.sqlite`), `python3` with
-   Pillow (`pip install pillow` if missing), `uv`, `ffmpeg`, Node 20+. Install what is missing with the
-   user's package manager.
-2. Ask the user for their Nace API key (https://console.nace.ai/go/shydev, API Keys, Create key). Keep it in the
-   `NACE_API_KEY` environment variable only. Never print it, write it to a file in the repo or commit it.
-3. Clone the repo if needed: `git clone https://github.com/ayush-that/whatsapp-wrapped && cd whatsapp-wrapped`.
-4. Run a quick sample first: `LIMIT=900 ./wrapped.sh`. Check it finishes and produces `whatsapp-wrapped.mp4`.
-5. Run the full year: `./wrapped.sh` (about 4-5 minutes for ~45k messages).
-6. Show the user the video path. Tell them the video includes the first names of their top 5 chats and
-   offer to switch to initials (edit `video/src/people.json`, then rerun the render and music steps from
-   `wrapped.sh`).
+1. Ask the user for their Nace API key (https://console.nace.ai/go/shydev > API Keys > Create key). Keep it
+   only in the `NACE_API_KEY` environment variable. Never print it, save it in a file or commit it.
+2. Run: `curl -fsSL https://raw.githubusercontent.com/ayush-that/whatsapp-wrapped/main/run.sh | zsh`
+   It checks macOS + WhatsApp, installs missing tools with Homebrew (git, ffmpeg, node, uv), clones the repo
+   to `~/whatsapp-wrapped` and renders `~/whatsapp-wrapped/whatsapp-wrapped.mp4` (about 5 minutes).
+3. If it says it can't read the WhatsApp database, ask the user to give their terminal Full Disk Access
+   (System Settings > Privacy & Security), then rerun.
+4. Give the user the video path. Tell them it shows the first names of their top 5 chats and offer to switch
+   to initials (edit `~/whatsapp-wrapped/video/src/people.json`, rerun the render steps in `wrapped.sh`).
 
-Rules: read the WhatsApp database read-only. Do not show or paste message text in chat. Do not post the
-video anywhere; the user decides.
+Rules: read WhatsApp read-only, never paste message text into the chat, never post the video anywhere.

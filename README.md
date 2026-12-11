@@ -11,18 +11,20 @@ scratch, so it is copyright-free.
 
 ## Run it
 
+One line in Terminal:
+
 ```sh
-git clone https://github.com/ayush-that/whatsapp-wrapped && cd whatsapp-wrapped
-NACE_API_KEY=your_key ./wrapped.sh
+curl -fsSL https://raw.githubusercontent.com/ayush-that/whatsapp-wrapped/main/run.sh | zsh
 ```
 
-You get `whatsapp-wrapped.mp4` (1080x1350). About 45k messages take ~4-5 minutes on the free tier and
-cost well under $1 of API credit. Get a key at https://console.nace.ai/go/shydev (API Keys, Create key).
+Or tell your coding agent:
 
-Requirements: macOS with the WhatsApp desktop app signed in, `python3` with Pillow, `uv`, `ffmpeg`,
-Node 20+.
+> make my whatsapp wrapped: follow https://raw.githubusercontent.com/ayush-that/whatsapp-wrapped/main/AGENTS.md
 
-Quick test on a sample first: `LIMIT=900 NACE_API_KEY=your_key ./wrapped.sh`
+It asks for a Nace API key (https://console.nace.ai/go/shydev > API Keys > Create key), installs what is
+missing with Homebrew, and opens `~/whatsapp-wrapped/whatsapp-wrapped.mp4`. About 45k messages take ~5
+minutes and well under $1 of API credit. Needs macOS with WhatsApp for Mac signed in; your terminal may
+need Full Disk Access to read WhatsApp's local database.
 
 ## Privacy
 
@@ -34,7 +36,8 @@ Quick test on a sample first: `LIMIT=900 NACE_API_KEY=your_key ./wrapped.sh`
 
 | File | What it does |
 |---|---|
-| `wrapped.sh` | Runs everything |
+| `run.sh` | One-line setup + run |
+| `wrapped.sh` | Builds the video from the repo |
 | `classify.py` | Asks Drex 5 questions per message, ~90 messages per API call |
 | `export_stats.py` | Turns labels + local counts into the video's data |
 | `render_wrapped.py` | Shared stat math |
