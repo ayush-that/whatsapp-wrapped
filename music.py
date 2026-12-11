@@ -40,13 +40,13 @@ def clap():
     e = env(n, 0.001, 0.06)
     for k in (0.008, 0.016):  # clap flams
         e[int(k * SR):] += env(n - int(k * SR), 0.001, 0.05)
-    return noise * e * 0.35
+    return noise * e * 0.2
 
 
 def hat(open_=False):
     n = int((0.18 if open_ else 0.05) * SR)
     x = np.convolve(rng.standard_normal(n), [1, -2, 1], "same")
-    return x * env(n, 0.0005, 0.06 if open_ else 0.012) * 0.07
+    return x * env(n, 0.0005, 0.06 if open_ else 0.012) * 0.04
 
 
 def note(freq, length, shape="saw", d=0.25, detune=0.006):
@@ -118,16 +118,16 @@ for b in range(bars):
             add(note(hz(chord[ARP[k]] + 12), BEAT / 2, shape="square", d=0.09, detune=0.002), t0 + k * BEAT / 2, 0.16)
     # transition: whoosh into the next bar, impact on the downbeat
     if b < bars - 1:
-        add(whoosh(BEAT), t0 + BAR - BEAT, 0.16)
+        add(whoosh(BEAT), t0 + BAR - BEAT, 0.07)
     if b > 0:
-        add(np.convolve(rng.standard_normal(int(0.9 * SR)), np.ones(3) / 3, "same") * env(int(0.9 * SR), 0.001, 0.35) * 0.045, t0)
+        add(np.convolve(rng.standard_normal(int(0.9 * SR)), np.ones(3) / 3, "same") * env(int(0.9 * SR), 0.001, 0.35) * 0.02, t0)
 
 # master: fade out the tail, soft clip, normalize
 fade = int(1.2 * SR)
 mix[-fade:] *= np.linspace(1, 0, fade)
-mix = np.tanh(mix * 1.4)
+mix = np.tanh(mix * 1.1)
 mix /= np.max(np.abs(mix)) + 1e-9
-mix *= 0.84
+mix *= 0.6
 stereo = np.stack([mix, np.roll(mix, 12)], axis=1)  # tiny width
 with wave.open(OUT, "wb") as w:
     w.setnchannels(2)
