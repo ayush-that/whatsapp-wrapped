@@ -63,7 +63,7 @@ def local_stats():
     s["streak"], s["active_days"] = best, len(days)
     d, n = q(f"select date(m.ZMESSAGEDATE+978307200,'unixepoch','localtime') d, count(*) c {mine} group by d order by c desc limit 1")[0]
     s["busy_day"], s["busy_day_n"] = d, n
-    s["top_chat_n"] = q(f"select count(*) c {mine} and m.ZCHATSESSION in (select Z_PK from ZWACHATSESSION where ZSESSIONTYPE=0) group by m.ZCHATSESSION order by c desc limit 1")[0][0]
+    s["top_chat_n"] = q(f"select coalesce(max(c),0) from (select count(*) c {mine} and m.ZCHATSESSION in (select Z_PK from ZWACHATSESSION where ZSESSIONTYPE=0) group by m.ZCHATSESSION)")[0][0]
     return s
 
 

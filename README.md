@@ -1,13 +1,12 @@
 # WhatsApp Wrapped
 
-Your year on WhatsApp as a 30-second, Spotify Wrapped-style video: your vibe, how dry your texts are,
-promises vs apologies, your top 5 people, top emoji, streak, peak hour and more.
+Your year on WhatsApp in 30 seconds, with an animated chrome chat bubble and an original stereo soundtrack.
+See your most common short replies, top emoji, busiest hour and top chats in a 1080 × 1350 MP4.
 
 It reads the messages **you sent this year** from the WhatsApp Mac app's local database (read-only).
 Each message gets five quick decisions from [Drex Max v2](https://console.nace.ai/go/shydev), a decision
-model by Nace: vibe, dry reply, promise, apology, work talk. Everything else (streak, emoji, top people)
-is counted locally. The video shows stats only, never message text. The soundtrack is generated from
-scratch, so it is copyright-free.
+model by Nace: vibe, dry reply, promise, apology, work talk. These labels are estimates.
+The script counts words, emoji and messages exchanged with each contact locally.
 
 ## Run it
 
@@ -28,9 +27,9 @@ need Full Disk Access to read WhatsApp's local database.
 
 ## Privacy
 
-- Only messages you sent this year are read; other people's messages are never sent anywhere.
-- Your message text is sent to the Nace API as input. The scripts write only per-message labels to disk.
-- The video shows first names of your top 5 chats. Edit `video/src/people.json` before rendering if you want initials.
+- Sent texts go to Nace for classification. Received messages contribute to local chat totals only.
+- The video can show up to five contacts’ first names and five short replies you actually sent.
+- To change names or remove replies, edit `video/src/people.json` or `dry_top` in `video/src/stats.json`, then run `./wrapped.sh --render-only` from the repo. This skips classification and uses no API credit.
 
 ## Files
 
@@ -41,5 +40,6 @@ need Full Disk Access to read WhatsApp's local database.
 | `classify.py` | Asks Drex 5 questions per message, ~90 messages per API call |
 | `export_stats.py` | Turns labels + local counts into the video's data |
 | `render_wrapped.py` | Shared stat math |
-| `music.py` | Generates the soundtrack |
+| `foil.py` | Creates the chrome bubble, sparkles and grain |
+| `music.py` | Generates the beat and melody in sync with the scenes |
 | `video/` | The Remotion video (`src/Wrapped.tsx`) |

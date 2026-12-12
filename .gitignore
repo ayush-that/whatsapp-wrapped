@@ -3,6 +3,7 @@ decisions.jsonl
 *_stats.json
 *.log
 music.wav
+video/public/*.png
 whatsapp-wrapped*.mp4
 out/
 video/out/

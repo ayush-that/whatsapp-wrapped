@@ -17,13 +17,15 @@ con = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
 start = datetime.datetime(R.YEAR, 1, 1).timestamp() - 978307200
 dec = {r["id"]: r for r in R.rows}
 txt = lambda i: (con.execute("select ZTEXT from ZWAMESSAGE where Z_PK=?", (i,)).fetchone()[0] or "").strip().lower()
-S["dry_top"] = collections.Counter(t for i, d in dec.items() if d["dry"] > 0.5 for t in [txt(i)] if len(t) <= 8).most_common(6)
+S["dry_top"] = collections.Counter(t for i, d in dec.items() if d["dry"] > 0.5 for t in [txt(i)] if 0 < len(t) <= 8 and t.isalpha()).most_common(6)
 json.dump(S, open("video/src/stats.json", "w"), ensure_ascii=False, indent=1)
 people = []
 for pk, name, tot in con.execute("""select c.Z_PK, c.ZPARTNERNAME, count(*) from ZWAMESSAGE m join ZWACHATSESSION c on m.ZCHATSESSION=c.Z_PK
         where c.ZSESSIONTYPE=0 and m.ZMESSAGEDATE>=? group by c.Z_PK order by 3 desc limit 5""", (start,)).fetchall():
     d = [dec[i] for (i,) in con.execute("select Z_PK from ZWAMESSAGE where ZCHATSESSION=? and ZISFROMME=1 and ZMESSAGEDATE>=?", (pk, start)) if i in dec]
-    first = re.sub(r"[^\w'-]", "", (name or "?").split()[0]) or "?"
+    first = re.sub(r"[^\w'-]", "", ((name or "").strip() or "?").split()[0])
+    if not first or any(ch.isdigit() for ch in first):
+        first = f"Chat {len(people)+1}"
     people.append({"name": first, "total": tot, "sorry": sum(x["sorry"] > 0.9 for x in d), "promise": sum(x["promise"] > 0.8 for x in d)})
 json.dump(people, open("video/src/people.json", "w"), ensure_ascii=False, indent=1)
 print("wrote video/src/people.json")

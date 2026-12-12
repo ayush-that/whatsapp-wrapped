@@ -65,6 +65,8 @@ def call(batch):
 
 def main():
     rows = load()
+    if not rows:
+        sys.exit("No eligible sent texts this year. Check that WhatsApp has synced on this Mac.")
     batches = [rows[i:i + BATCH] for i in range(0, len(rows), BATCH)]
     print(f"{len(rows)} messages, {len(batches)} calls", flush=True)
     t_start = time.time()
